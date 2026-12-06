@@ -1,11 +1,6 @@
 #include <WiFi.h>
 #include <WebServer.h>
-
-// ===========================
-// WIFI CONFIGURATION
-// ===========================
-const char* ssid = "Faizan";
-const char* password = "123456789";
+#include "secrets.h"
 
 // ===========================
 // PIN DEFINITIONS
@@ -93,7 +88,7 @@ void setup() {
   pinMode(TRIG_PIN, OUTPUT);
   pinMode(ECHO_PIN, INPUT);
 
-  WiFi.begin(ssid, password);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   Serial.print("Connecting to WiFi");
 
   while (WiFi.status() != WL_CONNECTED) {

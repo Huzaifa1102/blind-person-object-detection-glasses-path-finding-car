@@ -1,0 +1,6 @@
+numpy
+opencv-python
+ultralytics
+deep-sort-realtime
+pyttsx3
+PyQt5

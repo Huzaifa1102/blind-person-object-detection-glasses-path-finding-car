@@ -71,7 +71,7 @@ class RobotCommand(Enum):
 # Audio manager (thread-safe pyttsx3)
 # ---------------------------------------------------------------------------
 class AudioManager:
-    def _init_(self, enable_audio: bool = True):
+    def __init__(self, enable_audio: bool = True):
         self.enable_audio = enable_audio
         if enable_audio:
             try:
@@ -110,8 +110,8 @@ class VisionThread(QThread):
         vision_stats: dict with YOLO / tracker FPS and detection info
     """
     frame_ready = pyqtSignal(object, object, object)
-    def _init_(self, camera_id: int = 0, parent=None):
-        super()._init_(parent)
+    def __init__(self, camera_id: int = 0, parent=None):
+        super().__init__(parent)
         self.camera_id = camera_id
         self._running = False
     def run(self):
@@ -183,7 +183,7 @@ class SimulationEngine:
     ROBOT_WIDTH = 30.0 # distance between wheels (cm)
     MAX_SPEED = 50.0 # cm/s
     MAX_TURN_RATE = 90.0 # deg/s
-    def _init_(self):
+    def __init__(self):
         # Robot pose
         self.robot_x = 0.0
         self.robot_y = 0.0
@@ -777,8 +777,8 @@ class SimulationEngine:
 # Simulation canvas widget (2D environment)
 # ---------------------------------------------------------------------------
 class SimulationWidget(QWidget):
-    def _init_(self, engine: SimulationEngine, parent=None):
-        super()._init_(parent)
+    def __init__(self, engine: SimulationEngine, parent=None):
+        super().__init__(parent)
         self.engine = engine
         self.setMinimumSize(1000, 700)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
@@ -974,8 +974,8 @@ class SimulationWidget(QWidget):
 # System state panel
 # ---------------------------------------------------------------------------
 class SystemStatePanel(QGroupBox):
-    def _init_(self, parent=None):
-        super()._init_("SYSTEM STATE", parent)
+    def __init__(self, parent=None):
+        super().__init__("SYSTEM STATE", parent)
         self.setStyleSheet("QGroupBox { color: white; }")
         layout = QFormLayout()
         layout.setLabelAlignment(Qt.AlignLeft)
@@ -1059,8 +1059,8 @@ class SystemStatePanel(QGroupBox):
 # Controls & statistics panel
 # ---------------------------------------------------------------------------
 class ControlsStatsPanel(QGroupBox):
-    def _init_(self, parent=None):
-        super()._init_("CONTROLS & STATISTICS", parent)
+    def __init__(self, parent=None):
+        super().__init__("CONTROLS & STATISTICS", parent)
         self.setStyleSheet("QGroupBox { color: white; }")
         main_layout = QVBoxLayout()
         # Top row - buttons
@@ -1144,8 +1144,8 @@ class ControlsStatsPanel(QGroupBox):
 # Main application window
 # ---------------------------------------------------------------------------
 class MainWindow(QMainWindow):
-    def _init_(self):
-        super()._init_()
+    def __init__(self):
+        super().__init__()
         self.setWindowTitle("Intelligent Follower Robot - Complete Simulation")
         self.setGeometry(50, 50, 1600, 900)
         self.engine = SimulationEngine()

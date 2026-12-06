@@ -1,131 +1,35 @@
-# Intelligent Follower Robot System
+# Intelligent follower robot prototype
 
-This repository contains the full software stack for an **Intelligent Follower Robot**, a sophisticated IoT and AI project designed for autonomous person tracking and environmental guidance. The system integrates real-time computer vision (YOLOv8 + DeepSORT), embedded sensor arrays, and a multi-state autonomous controller.
+This repository contains Python vision/simulation code and ESP32/Arduino firmware for a person-following and obstacle-awareness prototype. The repository currently includes a PyQt5 simulation, a YOLO/DeepSORT webcam pipeline, and separate sketches for the camera, glasses sensor, and robot/LiDAR controller. The simulation is desktop-only and does not control real hardware.
 
----
+## Python simulation
 
-## 🚀 System Architecture
-
-The project is divided into three primary layers:
-
-### 1. Vision & Control Layer (Python)
-
-* **Object Detection:** Uses **YOLOv8** to identify people with high confidence.
-* **Target Tracking:** Implements **DeepSORT** to maintain a persistent lock on a specific individual, even in crowded environments.
-* **Guidance System:** Features a text-to-speech (TTS) engine that provides real-time audio navigation instructions such as "Safe path on the right".
-* **State Machine:** Manages transitions between `FOLLOWING`, `OBSTACLE_DETECTED`, `SCANNING`, `PATH_FOUND`, and `IDLE`.
-
-### 2. Simulation Environment (PyQt5)
-
-A comprehensive 2D simulation environment allows for testing the logic without physical hardware.
-
-* **Virtual Physics:** Simulates differential drive kinematics and LiDAR/Ultrasonic ray-casting.
-* **Sensor Mapping:** Virtual microwave sensors on "smart glasses" and LiDAR on the robot are simulated to detect environmental boundaries.
-* **Live Dashboard:** Displays real-time telemetry including speed, turn rate, and sensor distances.
-
-### 3. Hardware Layer (ESP32 / Arduino)
-
-* 
-**`Camera.ino`**: Configures an **ESP32-CAM** to stream low-latency JPEG frames via an MJPEG server.
-
-
-* 
-**`RCLidar.ino`**: Manages the robot chassis, motor control via L298N, and parses data from a serial **LiDAR sensor**.
-
-
-* 
-**`Glasses.ino`**: Implements a wearable obstacle detection unit using an **HC-SR04 ultrasonic sensor** and a web-based data server.
-
-
-
----
-
-## 🛠 Tech Stack
-
-* 
-**Languages:** Python 3.x, C++ (Arduino/ESP32).
-
-
-* **AI Models:** YOLOv8 (Ultralytics), DeepSORT.
-* **GUI & Sim:** PyQt5, OpenCV, NumPy.
-* 
-**Communication:** WebSockets, HTTP REST (JSON), Serial.
-
-
-* 
-**Hardware:** ESP32, ESP32-CAM, L298N Motor Driver, HC-SR04, TF-Luna LiDAR.
-
-
-
----
-
-## 📂 File Structure
-
-| File | Description |
-| --- | --- |
-| `Model.py` | The core AI controller. Handles YOLO/DeepSORT and serial robot commands. |
-| `Simulation.py` | PyQt5-based 2D simulator for testing the autonomous logic. |
-| `Camera.ino` | Firmware for the ESP32-CAM video streaming node.
-
- |
-| `RCLidar.ino` | Main robot firmware including motor logic and LiDAR parsing.
-
- |
-| `Glasses.ino` | Wearable sensor firmware for auxiliary obstacle detection.
-
- |
-
----
-
-## ⚙️ Installation & Usage
-
-### Prerequisites
-
-```bash
-pip install ultralytics deep-sort-realtime opencv-python numpy requests pyttsx3 pyserial PyQt5
-
-```
-
-### Running the Simulation
-
-To test the logic and UI without a robot:
+Use Python 3.10 or newer. Install the packages from [`requirements.txt`](requirements.txt), then run:
 
 ```bash
 python Simulation.py
-
 ```
 
-### Running the Real Robot
+The simulation requires a working desktop display and webcam. On first run, Ultralytics may download the `yolov8n.pt` model. Audio output depends on the operating system's speech engine. To use without a speaker, disable audio in the simulation UI/code where supported.
 
-1. 
-**Flash Firmware**: Upload the `.ino` files to your respective ESP32 boards using the Arduino IDE.
+## Firmware setup
 
+1. Open the appropriate `.ino` sketch in Arduino IDE and select the matching ESP32 board/core.
+2. Copy `secrets.example.h` to `secrets.h`, then enter Wi-Fi credentials in the local copy. All three network-connected sketches use this local header, and `secrets.h` is ignored by Git.
+3. Install the board/library dependencies required by each sketch, check pin assignments against the actual wiring, and flash one component at a time.
+4. Use the serial monitor to inspect startup messages and confirm the local stream address.
 
-2. 
-**Configure Network**: Ensure all ESP32s and your laptop are on the same WiFi network.
+Do not commit real network credentials. Hardware pin maps and sensor assumptions are project-specific; verify them before powering the robot.
 
+## Repository map
 
-3. **Update IP**: Edit the `ESP32_IP` in `Model.py` with the IP address printed in the Serial Monitor.
-4. **Launch**:
-```bash
-python Model.py
+- `Simulation.py` — PyQt5 environment, robot state logic, sensors, and webcam vision thread.
+- `Model.py` — computer-vision/model helpers.
+- `Camera.ino` — ESP32-CAM MJPEG stream.
+- `Glasses.ino` — wearable ultrasonic sensor sketch.
+- `RCLidar.ino` — robot motor/LiDAR sketch.
+- `secrets.example.h` — safe template for local camera Wi-Fi configuration.
 
-```
+## Limitations
 
-
-
----
-
-## 🤖 Logic Flow
-
-1. **FOLLOWING**: The robot tracks and follows the target person.
-2. **OBSTACLE_DETECTED**: If sensors detect a blockage, the robot stops and alerts the user via audio.
-3. **SCANNING**: The robot moves in front of the user and performs a 360° environment sweep.
-4. **PATH_FOUND**: The system identifies the best clearance and providing audio instructions to the user.
-5. **RESUME**: Once a path is clear or the user moves, the robot returns to the "follow" position.
-
----
-
-## 👨‍💻 Author
-
-**Huzaifa Mudassar** *BS Artificial Intelligence Student*
+This is an academic prototype, not a certified assistive device. Simulated sensors and camera detections do not establish safe real-world navigation. Test in a controlled environment with a human supervisor; do not rely on the prototype as a mobility aid.

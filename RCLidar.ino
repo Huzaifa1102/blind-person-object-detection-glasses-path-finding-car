@@ -1,9 +1,6 @@
 #include <WiFi.h>
 #include <WebServer.h>
-
-// --- WiFi Credentials ---
-const char* ssid = "Faizan";
-const char* password = "123456789";
+#include "secrets.h"
 
 // --- Pin Definitions (UPDATED) ---
 // Speed Control Pins (Enable Pins)
@@ -171,7 +168,7 @@ void setup() {
   stopMotors();
 
   Serial.println("Connecting to WiFi...");
-  WiFi.begin(ssid, password);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");

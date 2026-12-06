@@ -4,11 +4,8 @@
 #include "soc/soc.h"           // Disable brownout problems
 #include "soc/rtc_cntl_reg.h"  // Disable brownout problems
 
-// ===========================
-// YOUR CREDENTIALS
-// ===========================
-const char* ssid = "Faizan";
-const char* password = "123456789";
+// Create secrets.h from secrets.example.h and keep it out of version control.
+#include "secrets.h"
 
 // ===========================
 // PIN DEFINITIONS (AI Thinker)
@@ -135,7 +132,7 @@ void setup() {
   }
 
   // 3. Connect to WiFi
-  WiFi.begin(ssid, password);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   Serial.print("Connecting to WiFi");
 
   while (WiFi.status() != WL_CONNECTED) {
